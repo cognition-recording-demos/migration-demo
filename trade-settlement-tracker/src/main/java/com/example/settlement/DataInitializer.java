@@ -8,14 +8,14 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
-import java.util.Calendar;
-import java.util.Date;
+import java.time.Duration;
+import java.time.Instant;
 
 /**
  * Seeds a couple of trades on startup so the API is non-empty in a fresh run.
  * Excluded under the "test" profile so it does not interfere with assertions.
  *
- * NOTE (legacy idiom intentional): date arithmetic via java.util.Calendar / java.util.Date.
+ * Date arithmetic uses java.time.Instant / java.time.Duration.
  */
 @Component
 @Profile("!test")
@@ -29,7 +29,7 @@ public class DataInitializer implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        Date today = new Date();
+        Instant today = Instant.now();
 
         TradeRequest equity = new TradeRequest();
         equity.setCounterparty("ACME Securities");
@@ -54,10 +54,7 @@ public class DataInitializer implements CommandLineRunner {
         tradeService.bookTrade(bond);
     }
 
-    private static Date plusDays(Date base, int days) {
-        Calendar cal = Calendar.getInstance();
-        cal.setTime(base);
-        cal.add(Calendar.DAY_OF_MONTH, days);
-        return cal.getTime();
+    private static Instant plusDays(Instant base, int days) {
+        return base.plus(Duration.ofDays(days));
     }
 }
