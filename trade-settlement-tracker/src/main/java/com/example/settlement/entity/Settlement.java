@@ -1,21 +1,19 @@
 package com.example.settlement.entity;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.EnumType;
-import javax.persistence.Enumerated;
-import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.OneToOne;
-import javax.persistence.PrePersist;
-import javax.persistence.PreUpdate;
-import javax.persistence.Table;
-import javax.persistence.Temporal;
-import javax.persistence.TemporalType;
-import java.util.Date;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
+import jakarta.persistence.Table;
+import java.time.Instant;
 
 /**
  * Settlement instruction attached to a single trade.
@@ -39,25 +37,22 @@ public class Settlement {
     @Column(nullable = false)
     private SettlementStatus status;
 
-    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "expected_settlement_date")
-    private Date expectedSettlementDate;
+    private Instant expectedSettlementDate;
 
-    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "actual_settlement_date")
-    private Date actualSettlementDate;
+    private Instant actualSettlementDate;
 
     @Column(name = "failure_reason")
     private String failureReason;
 
-    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "updated_at")
-    private Date updatedAt;
+    private Instant updatedAt;
 
     @PrePersist
     @PreUpdate
     protected void touch() {
-        updatedAt = new Date();
+        updatedAt = Instant.now();
     }
 
     public Long getId() {
@@ -84,19 +79,19 @@ public class Settlement {
         this.status = status;
     }
 
-    public Date getExpectedSettlementDate() {
+    public Instant getExpectedSettlementDate() {
         return expectedSettlementDate;
     }
 
-    public void setExpectedSettlementDate(Date expectedSettlementDate) {
+    public void setExpectedSettlementDate(Instant expectedSettlementDate) {
         this.expectedSettlementDate = expectedSettlementDate;
     }
 
-    public Date getActualSettlementDate() {
+    public Instant getActualSettlementDate() {
         return actualSettlementDate;
     }
 
-    public void setActualSettlementDate(Date actualSettlementDate) {
+    public void setActualSettlementDate(Instant actualSettlementDate) {
         this.actualSettlementDate = actualSettlementDate;
     }
 
@@ -108,11 +103,11 @@ public class Settlement {
         this.failureReason = failureReason;
     }
 
-    public Date getUpdatedAt() {
+    public Instant getUpdatedAt() {
         return updatedAt;
     }
 
-    public void setUpdatedAt(Date updatedAt) {
+    public void setUpdatedAt(Instant updatedAt) {
         this.updatedAt = updatedAt;
     }
 }
