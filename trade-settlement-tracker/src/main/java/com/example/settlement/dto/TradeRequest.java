@@ -2,19 +2,19 @@ package com.example.settlement.dto;
 
 import com.example.settlement.entity.Direction;
 
-import javax.validation.constraints.DecimalMin;
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Positive;
-import javax.validation.constraints.Size;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
-import java.util.Date;
+import java.time.Instant;
 
 /**
  * Inbound payload for booking a trade.
  *
- * NOTE (legacy idiom intentional): javax.validation.constraints.* imports
- * become jakarta.validation.constraints.* on Spring Boot 3.x.
+ * Uses jakarta.validation.constraints.* (Spring Boot 3.x) and java.time.Instant
+ * for date/time fields.
  */
 public class TradeRequest {
 
@@ -40,10 +40,10 @@ public class TradeRequest {
     private String currency;
 
     @NotNull
-    private Date tradeDate;
+    private Instant tradeDate;
 
     @NotNull
-    private Date settlementDate;
+    private Instant settlementDate;
 
     public String getCounterparty() {
         return counterparty;
@@ -93,19 +93,19 @@ public class TradeRequest {
         this.currency = currency;
     }
 
-    public Date getTradeDate() {
+    public Instant getTradeDate() {
         return tradeDate;
     }
 
-    public void setTradeDate(Date tradeDate) {
+    public void setTradeDate(Instant tradeDate) {
         this.tradeDate = tradeDate;
     }
 
-    public Date getSettlementDate() {
+    public Instant getSettlementDate() {
         return settlementDate;
     }
 
-    public void setSettlementDate(Date settlementDate) {
+    public void setSettlementDate(Instant settlementDate) {
         this.settlementDate = settlementDate;
     }
 }
