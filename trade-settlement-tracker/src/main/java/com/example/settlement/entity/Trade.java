@@ -1,25 +1,22 @@
 package com.example.settlement.entity;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.EnumType;
-import javax.persistence.Enumerated;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.PrePersist;
-import javax.persistence.Table;
-import javax.persistence.Temporal;
-import javax.persistence.TemporalType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.Table;
 import java.math.BigDecimal;
-import java.util.Date;
+import java.time.Instant;
 
 /**
  * A booked trade.
  *
- * NOTE (legacy idioms intentional):
- *  - javax.persistence.* imports  -> become jakarta.persistence.* on Spring Boot 3.x
- *  - java.util.Date + @Temporal   -> idiomatic to replace with java.time.* on upgrade
+ * Uses jakarta.persistence.* (Spring Boot 3.x) and java.time.Instant for
+ * timestamps (no @Temporal required).
  */
 @Entity
 @Table(name = "trades")
@@ -51,22 +48,19 @@ public class Trade {
     @Column(nullable = false, length = 3)
     private String currency;
 
-    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "trade_date", nullable = false)
-    private Date tradeDate;
+    private Instant tradeDate;
 
-    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "settlement_date", nullable = false)
-    private Date settlementDate;
+    private Instant settlementDate;
 
-    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "created_at", nullable = false, updatable = false)
-    private Date createdAt;
+    private Instant createdAt;
 
     @PrePersist
     protected void onCreate() {
         if (createdAt == null) {
-            createdAt = new Date();
+            createdAt = Instant.now();
         }
     }
 
@@ -134,27 +128,27 @@ public class Trade {
         this.currency = currency;
     }
 
-    public Date getTradeDate() {
+    public Instant getTradeDate() {
         return tradeDate;
     }
 
-    public void setTradeDate(Date tradeDate) {
+    public void setTradeDate(Instant tradeDate) {
         this.tradeDate = tradeDate;
     }
 
-    public Date getSettlementDate() {
+    public Instant getSettlementDate() {
         return settlementDate;
     }
 
-    public void setSettlementDate(Date settlementDate) {
+    public void setSettlementDate(Instant settlementDate) {
         this.settlementDate = settlementDate;
     }
 
-    public Date getCreatedAt() {
+    public Instant getCreatedAt() {
         return createdAt;
     }
 
-    public void setCreatedAt(Date createdAt) {
+    public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
     }
 }
