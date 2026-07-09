@@ -14,8 +14,8 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
-import java.util.Calendar;
-import java.util.Date;
+import java.time.Duration;
+import java.time.Instant;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -70,10 +70,7 @@ class TradeControllerTest {
     }
 
     private static TradeRequest sampleRequest() {
-        Date today = new Date();
-        Calendar cal = Calendar.getInstance();
-        cal.setTime(today);
-        cal.add(Calendar.DAY_OF_MONTH, 2);
+        Instant today = Instant.now();
 
         TradeRequest request = new TradeRequest();
         request.setCounterparty("ACME Securities");
@@ -83,7 +80,7 @@ class TradeControllerTest {
         request.setPrice(new BigDecimal("187.45"));
         request.setCurrency("USD");
         request.setTradeDate(today);
-        request.setSettlementDate(cal.getTime());
+        request.setSettlementDate(today.plus(Duration.ofDays(2)));
         return request;
     }
 }
