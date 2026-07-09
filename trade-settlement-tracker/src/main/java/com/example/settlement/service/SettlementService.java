@@ -7,7 +7,7 @@ import com.example.settlement.repository.SettlementRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.Date;
+import java.time.Instant;
 import java.util.List;
 
 @Service
@@ -46,7 +46,7 @@ public class SettlementService {
                     "Only PENDING settlements can be settled; current status is " + settlement.getStatus());
         }
         settlement.setStatus(SettlementStatus.SETTLED);
-        settlement.setActualSettlementDate(new Date());
+        settlement.setActualSettlementDate(Instant.now());
         settlement.setFailureReason(null);
         return settlementRepository.save(settlement);
     }
